@@ -38,6 +38,7 @@ export const CATEGORIES = [
   { id: 'mechatronics', label: 'Mechatronics' },
   { id: 'rehab', label: 'Rehab / Wearable' },
   { id: 'embodiedai', label: 'Embodied AI' },
+  { id: 'planning', label: 'Motion Planning' },
 ];
 
 // The hallway: one door per entry, oldest first, so the robot walks forward in time.
@@ -182,7 +183,7 @@ export const PROJECTS = [
     id: 'wildfire-swarm',
     title: 'Wildfire Swarm: Drones and Ground Robots Fighting Fire',
     date: 'Nov 2026 – Present',
-    cats: ['embodiedai', 'controls', 'perception'],
+    cats: ['embodiedai', 'planning', 'perception', 'controls'],
     tags: ['Isaac Lab', 'Isaac Sim 6.2', 'Pegasus', 'MAPPO', 'skrl', 'Multi-robot', 'Crazyflie', 'Nova Carter'],
     orb: 'media/orb/wildfire-swarm',
     media: [{ type: 'video', src: 'media/full/wildfire-swarm.mp4', caption: 'Demo: live map of a harmonic-potential-field run in Isaac Sim 6.2 with Pegasus. Triangles are the UAVs, blue dots the ground robots, orange cells the fire, white lines the radio links.' }],
@@ -214,7 +215,7 @@ export const PROJECTS = [
     id: 'visual-nav',
     title: 'Autonomous Visual Navigation Robot',
     date: 'Oct – Dec 2025',
-    cats: ['perception', 'embodiedai'],
+    cats: ['perception', 'planning', 'embodiedai'],
     tags: ['ResNet50', 'A*', 'Topological Graph', 'Ball Tree'],
     orb: 'media/orb/visual-nav',
     media: [
@@ -365,7 +366,7 @@ export const PROJECTS = [
     id: 'holonomic-robot',
     title: 'Autonomous Indoor Navigation for a Holonomic Robot',
     date: 'Aug – Oct 2023',
-    cats: ['mechatronics', 'controls'],
+    cats: ['mechatronics', 'planning', 'controls'],
     tags: ['Holonomic Drive', 'PRM', 'Stereo Camera', 'Dead Reckoning'],
     orb: 'media/orb/holonomic-robot',
     media: [{ type: 'video', src: 'media/full/holonomic.mp4' }],

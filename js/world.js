@@ -316,6 +316,7 @@ export function createWorld({ canvas, hallway, projects, figures, reduceMotion, 
     { n: 3, cat: 'embodiedai', name: 'Embodied AI', anchor: [0, 1.0, 0.17], at: [-1.2, 1.55, 0.4] },
     { n: 4, cat: 'rehab', name: 'Rehab', anchor: [-0.3, 0.6, 0.05], at: [-1.25, 0.95, 0.4] },
     { n: 5, cat: 'mechatronics', name: 'Mechatronics', anchor: [0.54, 0.17, 0.32], at: [1.2, 0.55, 0.55] },
+    { n: 6, cat: 'planning', name: 'Motion Planning', anchor: [-0.6, 0.17, 0.32], at: [-1.08, 0.32, 0.42] },
   ];
   BAL.forEach((b) => {
     const g = put(new THREE.Group(), 0, 0, 0, robot);
@@ -326,9 +327,10 @@ export function createWorld({ canvas, hallway, projects, figures, reduceMotion, 
     disc.position.set(...b.at); ring.position.set(...b.at);
     const lead = segs([...b.anchor, ...b.at], L.d);
     lead.renderOrder = 19;
-    const name = label([b.name], 0.9, 0.2, { size: 96 });
+    const nw = Math.max(0.9, b.name.length * 0.078);     // long names get a wider label, not smaller text
+    const name = label([b.name], nw, 0.2, { size: 96 });
     name.material.depthTest = false; name.renderOrder = 22;
-    name.position.set(b.at[0] + (b.at[0] > 0 ? 0.6 : -0.6), b.at[1], b.at[2]);
+    name.position.set(b.at[0] + (b.at[0] > 0 ? 1 : -1) * (0.15 + nw / 2), b.at[1], b.at[2]);
     const hit = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.set(...b.at);
     hit.userData = { kind: 'balloon', cat: b.cat };

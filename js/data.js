@@ -14,15 +14,7 @@ export const BIO = {
   lede: 'I build across different areas of robotics, from mechanisms and electronics to perception and control, and research AI to turn ideas into solutions that work.',
   paragraphs: [
     'In short: I’m a creative engineer who likes to experiment. When a new paper, model, simulator or tool comes out, I want to try it on a robot, and that usually happens within the week. Robot-learning models, physics simulators, new sensors and AI agents have all ended up on my bench.',
-    'Some of those experiments grow into real projects: a wildfire swarm of drones and ground robots, a wrist exoskeleton for rehabilitation, a clinical copilot. The rest teach me something I use in the next build.',
-  ],
-  stack: [
-    { layer: 'Mechanical', can: 'CAD in SolidWorks, machine design, mechanisms, pneumatics, 3D printing and CNC, simulation in ANSYS.' },
-    { layer: 'Electrical & embedded', can: 'Microcontrollers, motor drivers, custom sensor arrays, signal conditioning, data acquisition, LabVIEW.' },
-    { layer: 'Control', can: 'PID, PD and torque control, adaptive force control, safety limits on every axis, telerobotic architectures.' },
-    { layer: 'Perception', can: 'Detection and tracking (YOLOv8, DeepSORT), visual place recognition, stereo depth, camera models, IMU fusion.' },
-    { layer: 'Learning & autonomy', can: 'RL in Isaac Lab (PPO, MAPPO), imitation learning (ACT), VLA policies, multi-robot planning and coordination.' },
-    { layer: 'Software & product', can: 'Python and C++, ROS 2, simulation pipelines, web apps, graph databases and AI agents that ship.' },
+    'Some of those experiments grow into real projects: a heterogeneous drone and ground-robot swarm for wildfire response, a wrist exoskeleton for rehabilitation, a clinical copilot. The rest teach me something I use in the next build.',
   ],
   notes: [
     'I build against the clock for fun: a clinical copilot, an investor research tool, a second brain and a network for AI builders all started at hackathons.',
@@ -113,7 +105,7 @@ export const HALLWAY = [
       { label: '3-axis wrist exoskeleton', items: [
         'Developed the torque-control algorithm for a 3-axis exoskeleton for neuromuscular wrist rehabilitation on a Maxon EPOS4 module.',
         'Integrated safety limits across each axis to protect the patient during sessions.',
-        'Patent application pending: Wrist Rehabilitation System with Robotic Wrist Exoskeleton, Adaptive Control and Sensor Integration.',
+        'Patent application pending: Wrist Rehabilitation System with Robotic Wrist Exoskeleton, Adaptive Control and Sensor Integration (NYU Ref.: VIB01-01 | Riverside Ref.: 206256-0140-P1US).',
         { project: 'wrist-exo' },
       ] },
       { label: 'Immersive VR rehabilitation', items: [
@@ -173,7 +165,7 @@ export const PARTS = [
   { item: 'Simulation', desc: 'Isaac Lab · Isaac Sim · Pegasus · Gazebo · Simulink · Unity · MATLAB Robotics System Toolbox' },
   { item: 'Hardware & Sensing', desc: 'Embedded Systems · Microcontrollers · Motor Control · Wearable & Capacitive Sensors · IMUs · Stereo Cameras · Haptic Interfaces · Pneumatics · Sensor Integration · Data Acquisition' },
   { item: 'Software & Cloud', desc: 'Git & GitHub · Linux · HPC & SLURM · Streamlit · React · Three.js · Cloudflare Workers & D1 · Neo4j / graph databases · NVIDIA NIM · Gemini API · Meta XR SDK' },
-  { item: 'Engineering', desc: 'SolidWorks · Simulink · ANSYS · fluidsim (CFD) · LabVIEW · CNC Machining · 3D Printing · Machine Design · Prototyping' },
+  { item: 'Engineering', desc: 'SolidWorks · Simulink · ANSYS · fluidsim · LabVIEW · CNC Machining · 3D Printing · Machine Design · Prototyping' },
 ];
 
 // Projects. `orb` is the small looping preview shown inside the floating orb;
@@ -181,7 +173,7 @@ export const PARTS = [
 export const PROJECTS = [
   {
     id: 'wildfire-swarm',
-    title: 'Wildfire Swarm: Drones and Ground Robots Fighting Fire',
+    title: 'Heterogeneous Task-Specific Swarm for Wildfire Response',
     date: 'Nov 2026 – Present',
     cats: ['embodiedai', 'planning', 'perception', 'controls'],
     tags: ['Isaac Lab', 'Isaac Sim 6.2', 'Pegasus', 'MAPPO', 'skrl', 'Multi-robot', 'Crazyflie', 'Nova Carter'],
@@ -230,7 +222,7 @@ export const PROJECTS = [
   },
   {
     id: 'gait-tracking',
-    title: 'Movement Tracking Parallel Manipulator for Gait Rehabilitation',
+    title: 'Movement Tracking and Control for Serial and Parallel Manipulators',
     date: 'Feb – May 2025',
     cats: ['perception', 'rehab'],
     tags: ['Computer Vision', 'IMU', 'Pinhole Model', '3-RPS'],
@@ -247,7 +239,7 @@ export const PROJECTS = [
   },
   {
     id: 'lerobot',
-    title: 'LeRobot Hackathon: Sandwich-Making Bot',
+    title: 'End-to-End Robot Manipulation via VLA & Imitation Learning (LeRobot)',
     date: 'Apr 2025',
     cats: ['mechatronics', 'embodiedai'],
     tags: ['LeRobot S-100', 'ACT Policy', 'VLA', 'π₀', 'GR00T N1.5'],
@@ -279,7 +271,7 @@ export const PROJECTS = [
     bullets: [
       'Developed the torque-control algorithm for a 3-axis wrist exoskeleton on an EPOS4 module.',
       'Integrated safety limits on every axis to protect the patient during sessions.',
-      'Patent application pending: Wrist Rehabilitation System with Robotic Wrist Exoskeleton, Adaptive Control and Sensor Integration.',
+      'Patent application pending: Wrist Rehabilitation System with Robotic Wrist Exoskeleton, Adaptive Control and Sensor Integration (NYU Ref.: VIB01-01 | Riverside Ref.: 206256-0140-P1US).',
     ],
   },
   {
@@ -499,6 +491,7 @@ export const PATENTS = [
   {
     title: 'Wrist Rehabilitation System with Robotic Wrist Exoskeleton, Adaptive Control and Sensor Integration',
     who: 'H. Vibhandik, A. M. Tatineni, R. Li',
+    ref: 'NYU Ref.: VIB01-01 | Riverside Ref.: 206256-0140-P1US',
     status: 'Patent application pending',
   },
   {

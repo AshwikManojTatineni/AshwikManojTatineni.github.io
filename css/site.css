@@ -547,6 +547,8 @@ td.status { font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; 
 .build-fig svg { position: absolute; inset: 8%; width: 84%; height: 84%; }
 .build:hover .build-fig img { filter: none; }
 .build:hover .build-fig .duo { opacity: 0; }
+.build.in-frame .build-fig img, .cert.in-frame .cert-fig img { filter: none; }
+.build.in-frame .build-fig .duo, .cert.in-frame .cert-fig .duo { opacity: 0; }
 .build-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .build h3 { font-family: var(--hand); font-weight: 400; font-size: 24px; line-height: 1.15; margin: 0; }
 .build p { margin: 0; font-size: 14.5px; }
@@ -780,7 +782,10 @@ html.has-world .gal-sticky {
   padding: calc(var(--top) + var(--frame) + 14px) clamp(16px, 5vw, 64px) calc(var(--frame) + 66px + env(safe-area-inset-bottom));
 }
 html.has-world .sheet-projects .sec-head { margin-bottom: 12px; }
-html.has-world .sheet-projects .filters { margin-bottom: 0; }
+html.has-world .sheet-projects .filters { flex: 0 0 auto; margin-bottom: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+html.has-world .sheet-projects .filters::-webkit-scrollbar { display: none; }
+html.has-world .sheet-projects .filters button { flex: 0 0 auto; padding: 0 12px; letter-spacing: .06em; font-size: 11.5px; background: color-mix(in srgb, var(--paper) 80%, transparent); }
+html.has-world .sheet-projects .filters button[aria-pressed='true'] { background: var(--ink); }
 html.has-world .gal-space { display: block; flex: 1 1 auto; min-height: 140px; }
 html.has-world .orbs { display: none; }
 html.has-world .gal-caption { display: block; margin: 0 4px 6px; max-width: 420px; padding: 28px 14px 12px; flex: 0 0 auto; }
@@ -839,7 +844,7 @@ html.has-world .gal-caption { display: block; margin: 0 4px 6px; max-width: 420p
 .bio-stack li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font-family: var(--mono); font-size: 11px; color: var(--ink-2); padding-top: 4px; }
 .bs-layer { font-family: var(--hand); font-size: 19px; line-height: 1.2; }
 .bs-can { font-size: 14.5px; color: var(--ink-2); }
-@media (min-width: 900px) { .bio { grid-template-columns: 1.15fr 1fr; } }
+@media (min-width: 900px) { .bio { max-width: 860px; } }
 
 /* ─── Door detail: a bracketed list that scrolls inside the note ─── */
 .hn-more { margin-top: 8px; }

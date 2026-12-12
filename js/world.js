@@ -17,7 +17,9 @@ const DOOR_W = 1.3, CUT = 1.35;
 const HALL_START = -6;
 const DOOR0 = -8.5;
 const doorZ = (i) => DOOR0 - i * SP;
-const RING_R = 3.0, ORB_R = 0.55, ORB_Y = 1.55;
+const ORB_R = 0.55, ORB_Y = 1.55;
+// the orbs ride a wide, shallow arc so the side orbs never slide behind their neighbours on screen
+const ARC_X = 3.2, ARC_Z = 2.0, ARC_STEP = 0.55, ARC_SHOW = 2.45;
 
 export function createWorld({ canvas, hallway, projects, figures, reduceMotion, onBalloon, onOrb, onReady, getState }) {
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -491,8 +493,9 @@ export function createWorld({ canvas, hallway, projects, figures, reduceMotion, 
   const wallGeo = new THREE.CylinderGeometry(GR, GR, HH, 56, 1, true, theta0, Math.PI * 2 - theta0 * 2);
   put(solid(wallGeo, { mat: paperSide, line: L.f, th: 1 }), 0, HH / 2, 0, gal);
   put(strip(circlePts(GR, 96, HH)), 0, 0, 0, gal);
-  put(strip(circlePts(RING_R + 0.6, 96, 0.012), L.f), 0, 0, 0, gal);
-  put(strip(circlePts(RING_R - 0.6, 96, 0.012), L.f), 0, 0, 0, gal);
+  const arcPts = (dx, dz) => circlePts(1, 96, 0.012).map(([x, y, z]) => [x * (ARC_X + dx), y, z * (ARC_Z + dz)]);
+  put(strip(arcPts(0.6, 0.6), L.f), 0, 0, 0, gal);
+  put(strip(arcPts(-0.6, -0.6), L.f), 0, 0, 0, gal);
   const polar = [];
   for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2; polar.push(Math.cos(a) * 0.8, 0.012, Math.sin(a) * 0.8, Math.cos(a) * (GR - 0.2), 0.012, Math.sin(a) * (GR - 0.2)); }
   put(segs(polar, L.g), 0, 0, 0, gal);
@@ -704,8 +707,11 @@ export function createWorld({ canvas, hallway, projects, figures, reduceMotion, 
     want.offY = 0.5 - ay;
     want.near = lerp(10, 5, b); want.far = lerp(34, 24, b);
     // gallery shot
-    const gPos = new THREE.Vector3(0, 2.0, GZ + RING_R + (portrait ? 3.7 : 4.4));
-    const gTgt = new THREE.Vector3(0, ORB_Y - 0.05, GZ + RING_R - 0.6);
+    // back the camera off until the front orb (with its rings) fits the window between the filters and the bottom
+    const tanH = Math.tan(THREE.MathUtils.degToRad((portrait ? 60 : 46) / 2));
+    const gDist = clamp(1.7 / (Math.max(s.galH || 0.3, 0.1) * 2 * tanH), portrait ? 4.2 : 4.6, 7.5);
+    const gPos = new THREE.Vector3(0, 2.0, GZ + ARC_Z + gDist);
+    const gTgt = new THREE.Vector3(0, ORB_Y - 0.05, GZ + ARC_Z - 0.6);
     want.pos.lerp(gPos, g); want.tgt.lerp(gTgt, g);
     want.near = lerp(want.near, 6, g); want.far = lerp(want.far, 26, g);
     // plan view
@@ -789,20 +795,20 @@ export function createWorld({ canvas, hallway, projects, figures, reduceMotion, 
     });
 
     // orb ring
-    const count = Math.max(order.length, 1);
-    const step = (Math.PI * 2) / Math.max(count, 7);
     const front = state.gal;
+    const arcX = W / H < 0.85 ? ARC_X * 0.8 : ARC_X;   // phone: neighbours peek in from the edges
     orbs.forEach((o) => {
       const on = o.slot >= 0;
-      o.vis = lerp(o.vis, on ? 1 : 0, k);
+      const rel = on ? o.slot - front : 0;
+      const shown = on && Math.abs(rel) < ARC_SHOW;          // only the front orb and two either side
+      o.vis = lerp(o.vis, shown ? clamp((ARC_SHOW - Math.abs(rel)) / 0.45, 0, 1) : 0, k);
       o.g.visible = o.vis > 0.02;
       if (!o.g.visible) { if (o.playing) { o.video.pause(); o.playing = false; } return; }
-      const rel = on ? o.slot - front : 0;
-      const a = rel * step;
-      o.g.position.set(Math.sin(a) * RING_R, ORB_Y + (reduceMotion ? 0 : Math.sin(t * 1.3 + o.k) * 0.06), Math.cos(a) * RING_R);
+      const a = rel * ARC_STEP;
+      o.g.position.set(Math.sin(a) * arcX, ORB_Y + (reduceMotion ? 0 : Math.sin(t * 1.3 + o.k) * 0.06), Math.cos(a) * ARC_Z);
       const f = clamp(1 - Math.abs(rel) * 1.3, 0, 1);
       const hov = hovered && hovered.userData.k === o.k ? 1 : 0;
-      o.scale = lerp(o.scale, (0.72 + 0.28 * smooth(f) + hov * 0.06) * o.vis, k);
+      o.scale = lerp(o.scale, (0.45 + 0.27 * clamp(2 - Math.abs(rel), 0, 1) + 0.28 * smooth(f) + hov * 0.06) * o.vis, k);   // leaving orbs shrink away, rings and all
       o.g.scale.setScalar(o.scale);
       o.mat.uniforms.uMix.value = lerp(o.mat.uniforms.uMix.value, Math.max(smooth(f) * (galVisible ? 1 : 0), hov), k);
       o.mat.uniforms.uFade.value = o.vis;

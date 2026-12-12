@@ -192,7 +192,6 @@ function renderBio() {
   $('#bio-lede').textContent = BIO.lede;
   $('#bio-text').innerHTML = BIO.paragraphs.map((t) => `<p>${esc(t)}</p>`).join('');
   $('#bio-notes').innerHTML = BIO.notes.map((t) => `<li>${esc(t)}</li>`).join('');
-  $('#bio-stack').innerHTML = BIO.stack.map((r) => `<li><span class="bs-layer">${esc(r.layer)}</span><span class="bs-can">${esc(r.can)}</span></li>`).join('');
 }
 
 function renderParts() {
@@ -641,6 +640,13 @@ function openProject(p, i, opener) {
   }));
 }
 
+/* cards whose middle sits in the central band of the screen show their picture in true colour, no hover needed */
+function revealInFrame(sel) {
+  const io = new IntersectionObserver((ens) => ens.forEach((en) => en.target.classList.toggle('in-frame', en.isIntersecting)),
+    { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+  $$(sel).forEach((el) => io.observe(el));
+}
+
 /* ═══ FIG 4 · hackathon builds ════════════════════════════ */
 function renderBuilds() {
   $('#builds-grid').innerHTML = BUILDS.map((b, i) => `
@@ -674,7 +680,9 @@ function renderRecords() {
       <div class="m-cert"><img src="${esc(c.image)}" alt="Certificate: ${esc(c.title)}, awarded to Ashwik Manoj Tatineni" /></div>
       <div class="m-links"><a class="btn" href="${esc(c.pdf)}" target="_blank" rel="noopener">Open PDF ↗</a></div>`, b);
   }));
-  $('#patents-body').innerHTML = PATENTS.map((p, i) => `<tr><td>${String.fromCharCode(65 + i)}</td><td>${esc(p.title)}<br /><small>${esc(p.who)}</small></td><td class="status">${esc(p.status)}</td></tr>`).join('');
+  $('#patents-body').innerHTML = PATENTS.map((p, i) => `<tr><td>${String.fromCharCode(65 + i)}</td><td>${esc(p.title)}<br /><small>${esc(p.who)}</small>${p.ref ? `<br /><small class="ref">${esc(p.ref)}</small>` : ''}</td><td class="status">${esc(p.status)}</td></tr>`).join('');
+
+  revealInFrame('#builds-grid .build, #certs .cert');
 
   const block = $('#contact-block');
   new IntersectionObserver(([en], io) => {
@@ -736,6 +744,7 @@ function worldState() {
     galEnter: clamp(1 - projTop / vh, 0, 1),
     gal: projects.galPos(),
     planEnter: clamp((vh - buildTop) / (vh * 0.7), 0, 1),
+    galH: $('.gal-space').getBoundingClientRect().height / vh,   // how tall the orbs' window is
     anchors: { lab: isPhone() ? anchorOf(labWin) : anchorOf(labWin, 0.6, 0.52), hall: isPhone() ? anchorOf($('.hall-stage')) : anchorOf($('.hall-stage'), 0.6, 0.62), gal: anchorOf($('.gal-space')) },
   };
 }

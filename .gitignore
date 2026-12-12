@@ -20,3 +20,7 @@ desktop.ini
 *.bbl
 *.blg
 *.toc
+
+# Local tooling
+.claude/
+.playwright-mcp/

@@ -1,460 +1,508 @@
-// ─── Section Definitions ────────────────────────────────────────
-export const SECTIONS = [
-  {
-    id: 'home',
-    label: 'Home',
-    icon: '⬡',
-    theme: {
-      bg: '#0a0a0a',
-      accent: '#ffd98a',
-      glow: '#f5e6c8',
-      text: '#ffffff',
-    },
-  },
-  {
-    id: 'perception',
-    label: 'Perception',
-    icon: '◎',
-    theme: {
-      bg: '#0a0a0a',
-      accent: '#00ff3c',
-      glow: '#00ff3c',
-      text: '#00ff3c',
-    },
-  },
-  {
-    id: 'controls',
-    label: 'Controls',
-    icon: '⟲',
-    theme: {
-      bg: '#0a1628',
-      accent: '#4db8ff',
-      glow: '#4db8ff',
-      text: '#4db8ff',
-    },
-  },
-  {
-    id: 'mechatronics',
-    label: 'Mechatronics',
-    icon: '⚙',
-    theme: {
-      bg: '#0d0d10',
-      accent: '#c0c0d8',
-      glow: '#ff6b35',
-      text: '#e0e0e8',
-    },
-  },
-  {
-    id: 'rehab',
-    label: 'Rehab / Wearable',
-    icon: '✦',
-    theme: {
-      bg: '#0a1a18',
-      accent: '#00dca8',
-      glow: '#00dca8',
-      text: '#00dca8',
-    },
-  },
-  {
-    id: 'embodiedai',
-    label: 'Embodied AI',
-    icon: '◈',
-    theme: {
-      bg: '#121210',
-      accent: '#8a9bae',
-      glow: '#c0d0e0',
-      text: '#e8e6e0',
-    },
-  },
-];
+// All site content lives here. Edit this file to change text, links or media.
 
-// ─── Projects ───────────────────────────────────────────────────
-export const PROJECTS = [
-{
-  "id": "quadruped-rl",
-  "title": "Quadruped Locomotion via Reinforcement Learning",
-  "date": "Nov – Dec 2025",
-  "sections": [
-    "controls",
-    "embodiedai"
-  ],
-  "tags": [
-    "Isaac Lab",
-    "RL",
-    "PD Control",
-    "Raibert Heuristics",
-    "Domain Randomization"
-  ],
-  "media": [
-    "asserts/Quadraped Simulation/Actuator_Torque_friction_ExtraCredit.mp4",
-    "asserts/Quadraped Simulation/RL_Project_Report.pdf"
-  ],
-  "bullets": [
-    "Developed a robust locomotion policy for a Unitree Go2 robot in Isaac Lab, progressively optimizing a Reinforcement Learning agent from a baseline velocity tracker to a stable gait using action-rate regularization.",
-    "Implemented an explicit PD torque controller (Kp=20, Kd=0.5) and integrated Raibert heuristics with gait clock logic to enforce physically consistent foot placement and eliminate crawling artifacts.",
-    "Engineered domain randomization techniques by introducing stochastic actuator friction (static and viscous) during training resets, significantly reducing policy jitter and enhancing robustness against dynamic uncertainties."
-  ]
-},
-{
-  "id": "visual-nav",
-  "title": "Autonomous Visual Navigation Robot",
-  "date": "Oct – Dec 2025",
-  "sections": [
-    "perception",
-    "embodiedai"
-  ],
-  "tags": [
-    "ResNet50",
-    "A*",
-    "Topological Graph",
-    "Ball Tree"
-  ],
-  "media": [
-    "asserts/Visual Based Autonomous Navigation/Autonomous Navigation 1.mp4",
-    "asserts/Visual Based Autonomous Navigation/Autonomous Navigation_0.mp4"
-  ],
-  "bullets": [
-    "Engineered a mapless navigation pipeline using a pre-trained ResNet50 backbone to extract 2048-dimensional global features, constructing a sparse weighted topological graph from 3,751 exploration images.",
-    "Implemented an A* search algorithm for optimal path planning on the topological graph, integrated with a Ball Tree data structure to perform fast O(log N) nearest-neighbor queries for real-time visual localization.",
-    "Developed a dynamic navigation loop capable of \"stuck detection\" by monitoring feature variance across frames, triggering online replanning to handle perceptual aliasing and recover from localization failures."
-  ]
-},
-{
-  "id": "lerobot",
-  "title": "LeRobot Hackathon — Sandwich Making Bot",
-  "date": "Apr 2025",
-  "sections": [
-    "mechatronics",
-    "embodiedai"
-  ],
-  "tags": [
-    "LeRobot S-100",
-    "ACT Policy",
-    "VLA",
-    "π₀",
-    "Groot N1.5"
-  ],
-  "media": [
-    "asserts/LeRobot Hackathon-Sandwich Making Bot/WhatsApp Video 2026-08-09 at 12.37.29 PM.mp4",
-    "asserts/LeRobot Hackathon-Sandwich Making Bot/WhatsApp Video 2026-08-09 at 12.37.32 PM.mp4",
-    "asserts/LeRobot Hackathon-Sandwich Making Bot/WhatsApp Video 2026-08-09 at 12.37.36 PM.mp4"
-  ],
-  "bullets": [
-    "Assembled LeRobot S-100 Arm and recorded the data of 100 episodes per task.",
-    "Implemented ACT policy to train sequential tasks with the recorded data.",
-    "Gained exposure to other VLA policies like π₀ and Nvidia Groot N1.5."
-  ]
-},
-{
-  "id": "cipn-sock",
-  "title": "Multi-Modal Sock for CIPN Rehabilitation",
-  "date": "Jan 2025 – Present",
-  "sections": [
-    "rehab"
-  ],
-  "tags": [
-    "Wearable",
-    "CIPN",
-    "Fabrication",
-    "Sensor Integration"
-  ],
-  "media": [
-    "asserts/CIPN sock/CIPN Sock.mp4",
-    "asserts/CIPN sock/CIPN.mp4",
-    "asserts/CIPN sock/CIPN.jpg"
-  ],
-  "bullets": [
-    "Fabricated a Multi-Modal Sock for Chemotherapy-Induced Peripheral Neuropathy (CIPN) Rehabilitation at the MERIIT Lab.",
-    "Integrates multiple sensing modalities for comprehensive lower-limb diagnostics."
-  ]
-},
-{
-  "id": "pressure-sensor",
-  "title": "Capacitive Pressure Sensor Array for Gait Analysis",
-  "date": "Jan 2025 – Present",
-  "sections": [
-    "rehab"
-  ],
-  "tags": [
-    "Capacitive Sensing",
-    "Gait Analysis",
-    "Custom PCB"
-  ],
-  "media": [
-    "asserts/Gait Analysis with custom capacitive pressure sensor/Gait Analysis.mp4",
-    "asserts/Gait Analysis with custom capacitive pressure sensor/Pressuresensor.jpg"
-  ],
-  "bullets": [
-    "Developed a custom Capacitive Pressure Sensor Array for Gait Analysis.",
-    "Designed for plantar pressure mapping to support rehabilitation diagnostics."
-  ]
-},
-{
-  "id": "gait-tracking",
-  "title": "Movement Tracking Parallel Manipulator for Gait Rehabilitation",
-  "date": "Feb – May 2025",
-  "sections": [
-    "perception",
-    "rehab"
-  ],
-  "tags": [
-    "Computer Vision",
-    "IMU",
-    "Pinhole Model",
-    "3-RPS"
-  ],
-  "media": [
-    "asserts/Gait Rehab Parallel and Serial Manipulator/Gait Rehab Parallel Manipulator_0.MOV",
-    "asserts/Gait Rehab Parallel and Serial Manipulator/Teleop Serial Manipulator.mp4"
-  ],
-  "bullets": [
-    "Led the computer vision pipeline for a dual-system setup involving a 3-RPS parallel manipulator on a gantry, enabling real-time tracking and gait motion control via a blue-object-based target.",
-    "Designed and integrated a custom blue target box housing an IMU to place on top of the hybrid platform.",
-    "Implemented pixel-to-world mapping and depth estimation using the pinhole model."
-  ]
-},
-{
-  "id": "tracking-system",
-  "title": "2-Axis Tracking System Using Deep Learning",
-  "date": "Nov 2023 – Apr 2024",
-  "sections": [
-    "perception"
-  ],
-  "tags": [
-    "YOLOv8",
-    "DeepSORT",
-    "MVS SDK",
-    "Real-Time"
-  ],
-  "media": [
-    "asserts/2-Axis Tracking Using Deep Learning/Object Detection and Tracking_0.mp4"
-  ],
-  "bullets": [
-    "Developed a 2-axis object tracking system capable of detecting up to 80 distinct classes and tracking a single object in real time based on user input.",
-    "Designed an interface to acquire images via the MVS SDK and implemented YOLOv8 for object detection with DeepSORT for object tracking.",
-    "Enabled user-driven mouse input to dynamically adjust motor control, keeping the target centered in the frame."
-  ]
-},
-{
-  "id": "holonomic-robot",
-  "title": "Autonomous Indoor Navigation for a Holonomic Robot",
-  "date": "Aug – Oct 2023",
-  "sections": [
-    "mechatronics"
-  ],
-  "tags": [
-    "Holonomic Drive",
-    "PRM",
-    "Stereo Camera",
-    "Dead-Reckoning"
-  ],
-  "media": [
-    "asserts/Autonomous Holonomic Robot/Holonomic Robot_0.mp4"
-  ],
-  "bullets": [
-    "Developed a holonomic autonomous robot capable of reaching designated positions via path points generated from stereo camera data using PRM.",
-    "Derived and validated kinematic model to facilitate accurate path planning and movement using Dead-Reckoning."
-  ]
-},
-{
-  "id": "wrist-exo",
-  "title": "3-Axis Exoskeleton for Neuromuscular Wrist Rehabilitation",
-  "date": "Jan 2025 – Present",
-  "sections": [
-    "rehab",
-    "controls"
-  ],
-  "tags": [
-    "EPOS4",
-    "Torque Control",
-    "Exoskeleton",
-    "Safety Limits"
-  ],
-  "media": [
-    "asserts/3-Axis Exoskeleton/3-Axis Exoskeleton 1.png",
-    "asserts/3-Axis Exoskeleton/3-Axis Exoskeleton_0.png"
-  ],
-  "bullets": [
-    "Developed an algorithm to control the torque of a 3-Axis Exoskeleton for Neuromuscular Wrist Rehabilitation with the EPOS4 Module.",
-    "Integrated safety limits across each axis to prevent injury during rehabilitation sessions."
-  ]
-},
-{
-  "id": "haptic-glove",
-  "title": "Haptic Glove Sensor Calibration",
-  "date": "Jan 2025 – Present",
-  "sections": [
-    "rehab"
-  ],
-  "tags": [
-    "Haptic",
-    "Calibration",
-    "DAQ",
-    "Wearable"
-  ],
-  "media": [
-    "asserts/3-Axis Exoskeleton/Haptic Glove 1.png",
-    "asserts/3-Axis Exoskeleton/Haptic Glove 2.png",
-    "asserts/3-Axis Exoskeleton/Haptic Glove_0.png"
-  ],
-  "bullets": [
-    "Calibrated and programmed the data acquisition of the sensors on the Haptic Glove.",
-    "Part of the MERIIT Lab research on immersive rehabilitation interfaces."
-  ]
-},
-{
-  "id": "vr-rehab",
-  "title": "Immersive VR Rehabilitation Environment",
-  "date": "Jan 2025 – Present",
-  "sections": [
-    "rehab",
-    "embodiedai"
-  ],
-  "tags": [
-    "Meta SDK",
-    "Unity",
-    "VR",
-    "Sensor Integration"
-  ],
-  "media": [
-    "asserts/Interactive VR Environment/VR Simulated.mp4"
-  ],
-  "bullets": [
-    "Developing an immersive VR environment using Meta SDK and Unity with real-time sensor integration.",
-    "Bridging physical hardware signals and responsive virtual interfaces for rehabilitation."
-  ]
-},
-{
-  "id": "force-control",
-  "title": "Virtual Force Measurement & Adaptive Control",
-  "date": "Nov – Dec 2025",
-  "sections": [
-    "controls"
-  ],
-  "tags": [
-    "Gazebo",
-    "ROS",
-    "MATLAB",
-    "Force/Torque",
-    "Adaptive Control"
-  ],
-  "media": [],
-  "bullets": [
-    "Architected a high-fidelity Gazebo simulation environment integrated with a virtual end-effector force/torque sensor, enabling the extraction of real-time WrenchStamped data via ROS/MATLAB for contact analysis.",
-    "Developed a closed-loop adaptive controller that modulates manipulator velocity and grasp strategy based on real-time force feedback, utilizing dynamic thresholds to prevent safety violations during object hand-offs.",
-    "Engineered a data logging pipeline to evaluate grasp stability by computing peak force, standard deviation, and contact duration, optimizing the trade-off between operation speed and safety compliance."
-  ]
-},
-{
-  "id": "line-follower",
-  "title": "Line-Following Robot with PID Control",
-  "date": "Jul – Aug 2023",
-  "sections": [
-    "controls",
-    "mechatronics"
-  ],
-  "tags": [
-    "PID",
-    "Differential Drive",
-    "Path Following"
-  ],
-  "media": [],
-  "bullets": [
-    "Built a line-following robot utilizing PID control to ensure stable and precise path-following capabilities.",
-    "Part of a larger vertical stacking mobile robot research project at the Motion Analysis Lab."
-  ]
-},
-{
-  "id": "stacking-robot",
-  "title": "Vertical Stacking Mobile Robot",
-  "date": "Jul – Aug 2023",
-  "sections": [
-    "mechatronics"
-  ],
-  "tags": [
-    "Differential Drive",
-    "Pneumatics",
-    "Conveyor",
-    "Assembly"
-  ],
-  "media": [],
-  "bullets": [
-    "Designed and assembled a differential wheeled robot with a pneumatic piston base and conveyor for Vertical Stacking.",
-    "Full mechanical design, fabrication, and system integration at the Motion Analysis Lab, Chennai."
-  ]
-},
-];
-
-// ─── Experience ─────────────────────────────────────────────────
-export const EXPERIENCE = [
-  {
-    title: 'MAE Department Course Assistant',
-    subtitle: 'ROB-UY-3404 / ROB-GY 6423',
-    org: 'New York University',
-    location: 'Brooklyn, NY',
-    date: 'Sep 2025 – Present',
-    bullets: [
-      'Guided students through MATLAB & Simulink simulations of Two-Channel Telerobotic Architecture for Position and Velocity Tracking.',
-      'Currently providing academic support on the Course Project and Assignments.',
-    ],
-  },
-  {
-    title: 'Graduate Researcher',
-    subtitle: 'MERIIT Lab',
-    org: 'New York University',
-    location: 'Brooklyn, NY',
-    date: 'Jan 2025 – Present',
-    bullets: [
-      'Fabricated a Multi-Modal Sock for CIPN Rehabilitation.',
-      'Developed a custom Capacitive Pressure Sensor Array for Gait Analysis.',
-      'Built a 3-Axis Exoskeleton Torque Control system with EPOS4 Module.',
-      'Calibrated data acquisition sensors on the Haptic Glove.',
-      'Developing immersive VR rehabilitation environments with Meta SDK and Unity.',
-    ],
-  },
-  {
-    title: 'Research Intern',
-    subtitle: 'Motion Analysis Lab — Vertical Stacking Mobile Robot',
-    org: 'SRM University',
-    location: 'Chennai, India',
-    date: 'Jul – Aug 2023',
-    bullets: [
-      'Designed and assembled a differential wheeled robot with pneumatic piston base and conveyor.',
-      'Built a line-following robot utilizing PID control for stable path-following.',
-    ],
-  },
-];
-
-// ─── Education ──────────────────────────────────────────────────
-export const EDUCATION = [
-  {
-    school: 'New York University',
-    degree: 'Master of Science: Mechatronics and Robotics',
-    gpa: '3.6 / 4.0',
-    date: 'May 2026',
-    location: 'Brooklyn, NY',
-  },
-  {
-    school: 'SRM University',
-    degree: 'B.Tech: Mechatronics Engineering, Robotics Specialization',
-    gpa: '8.68 / 10',
-    date: 'July 2024',
-    location: 'Chennai, India',
-  },
-];
-
-// ─── Skills ─────────────────────────────────────────────────────
-export const SKILLS = {
-  programming: ['Python', 'C', 'Embedded C', 'C++', 'PLC', 'Assembly'],
-  software: ['MATLAB', 'Simulink', 'ROS', 'Gazebo', 'Isaac Sim', 'SolidWorks', 'FluidSIM', 'LabVIEW', 'ANSYS'],
-  fabrication: ['Design', 'Machining', 'Assembly', 'CNC Milling', '3D Printing'],
-};
-
-// ─── Personal ───────────────────────────────────────────────────
-export const PERSONAL = {
+export const PERSON = {
   name: 'Ashwik Manoj Tatineni',
-  phone: '(917) 982-3854',
+  role: 'Mechatronics & Robotics Engineer',
   email: 'at6287@nyu.edu',
   linkedin: 'https://linkedin.com/in/ashwik-manoj-tatineni',
+  github: 'https://github.com/AshwikManojTatineni',
   location: 'Brooklyn, NY',
 };
+
+// The lab's bio: who runs it, and what it can build at every layer of a robot.
+export const BIO = {
+  lede: 'I build across different areas of robotics, from mechanisms and electronics to perception and control, and research AI to turn ideas into solutions that work.',
+  paragraphs: [
+    'In short: I’m a creative engineer who likes to experiment. When a new paper, model, simulator or tool comes out, I want to try it on a robot, and that usually happens within the week. Robot-learning models, physics simulators, new sensors and AI agents have all ended up on my bench.',
+    'Some of those experiments grow into real projects: a wildfire swarm of drones and ground robots, a wrist exoskeleton for rehabilitation, a clinical copilot. The rest teach me something I use in the next build.',
+  ],
+  stack: [
+    { layer: 'Mechanical', can: 'CAD in SolidWorks, machine design, mechanisms, pneumatics, 3D printing and CNC, simulation in ANSYS.' },
+    { layer: 'Electrical & embedded', can: 'Microcontrollers, motor drivers, custom sensor arrays, signal conditioning, data acquisition, LabVIEW.' },
+    { layer: 'Control', can: 'PID, PD and torque control, adaptive force control, safety limits on every axis, telerobotic architectures.' },
+    { layer: 'Perception', can: 'Detection and tracking (YOLOv8, DeepSORT), visual place recognition, stereo depth, camera models, IMU fusion.' },
+    { layer: 'Learning & autonomy', can: 'RL in Isaac Lab (PPO, MAPPO), imitation learning (ACT), VLA policies, multi-robot planning and coordination.' },
+    { layer: 'Software & product', can: 'Python and C++, ROS 2, simulation pipelines, web apps, graph databases and AI agents that ship.' },
+  ],
+  notes: [
+    'I build against the clock for fun: a clinical copilot, an investor research tool, a second brain and a network for AI builders all started at hackathons.',
+    'Off the bench I train judo at NYU (yellow belt), which teaches balance better than any controller.',
+  ],
+};
+
+// Project categories: the robot's numbered parts on the lab sheet point at these.
+export const CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'perception', label: 'Perception' },
+  { id: 'controls', label: 'Controls' },
+  { id: 'mechatronics', label: 'Mechatronics' },
+  { id: 'rehab', label: 'Rehab / Wearable' },
+  { id: 'embodiedai', label: 'Embodied AI' },
+];
+
+// The hallway: one door per entry, oldest first, so the robot walks forward in time.
+export const HALLWAY = [
+  {
+    kind: 'Education',
+    icon: 'cap',
+    title: 'B.Tech, Mechatronics Engineering',
+    tag: 'SRM',
+    sub: 'Specialization in Robotics',
+    org: 'SRM University',
+    where: 'Chennai, India',
+    when: 'Graduated July 2024',
+    year: '2024',
+    bullets: [],
+    moreLabel: 'Related coursework',
+    groups: [
+      { label: 'Software & AI', items: ['Programming for Problem Solving', 'Numerical Methods for Engineers', 'Introduction to Artificial Intelligence', 'Computer Vision and Its Applications', 'Artificial Intelligence for Robotics and Vision'] },
+      { label: 'Mechanical', items: ['Engineering Graphics and Design', 'Civil and Mechanical Engineering Workshop', 'Thermodynamics and Heat Transfer', 'Mechanics of Solids and Fluids', 'Kinematics and Dynamics of Rigid Bodies and Mechanisms', 'Fluid Power System and Automation', 'Machine Design', 'Manufacturing Processes', 'Energy Systems for Buildings'] },
+      { label: 'Electrical & Electronics', items: ['Basic Electrical and Electronics Engineering', 'Electrical Machines and Actuators', 'Solid State Devices and Circuits', 'Electrical and Electronics Laboratory', 'Digital Systems and Microprocessors', 'Sensors and Signal Conditioning', 'Power Electronics and Drives', 'Microcontrollers and Embedded Systems', 'Sustainable Energy'] },
+      { label: 'Robotics & Mechatronics', items: ['System Dynamics', 'Linear and Digital Control Systems', 'Robotics', 'Applied Robotics', 'Planning and Decision Making in Robotics', 'Design of Mechatronics Systems', 'Systems Engineering and Management for Robotics'] },
+      { label: 'Math & Science', items: ['Calculus and Linear Algebra', 'Advanced Calculus and Complex Analysis', 'Transforms and Boundary Value Problems', 'Probability and Statistics', 'Physics: Electromagnetic Theory, Quantum Mechanics, Waves and Optics', 'Chemistry', 'Biology'] },
+      { label: 'Projects & training', items: ['Final-Year Project', 'Minor Project', 'Industrial Training I'] },
+    ],
+  },
+  {
+    kind: 'Experience',
+    icon: 'gear',
+    title: 'Research Intern',
+    tag: 'SRM LAB',
+    sub: 'Motion Analysis Lab: motion control of a vertical stacking mobile robot',
+    org: 'SRM University',
+    where: 'Chennai, India',
+    when: 'Jul – Aug 2023',
+    year: '2023',
+    bullets: [
+      'Designed and assembled a differential-drive robot with a pneumatic piston base and conveyor system for vertical stacking.',
+      'Built a line-following robot using PID control for stable, precise path tracking.',
+    ],
+  },
+  {
+    kind: 'Education',
+    icon: 'cap',
+    title: 'M.S., Mechatronics and Robotics',
+    tag: 'NYU',
+    sub: 'Tandon School of Engineering',
+    org: 'New York University',
+    where: 'Brooklyn, NY',
+    when: 'May 2026',
+    year: '2026',
+    bullets: [],
+    moreLabel: 'Coursework',
+    groups: [
+      { label: 'Fall 2024', items: ['ROB-GY 5103 · Mechatronics', 'ROB-GY 6003 · Foundations of Robotics', 'ROB-GY 6013 · Mathematics for Robotics'] },
+      { label: 'Spring 2025', items: ['ROB-GY 6103 · Advanced Mechatronics', 'ROB-GY 6423 · Interactive Medical Robotics', 'MG-GY 7703 · Entrepreneurship'] },
+      { label: 'Fall 2025', items: ['ROB-GY 6203 · Robot Perception', 'ROB-GY 6323 · Reinforcement Learning and Optimal Control for Autonomous Systems I', 'ROB-GY 996X · MS Project'] },
+    ],
+  },
+  {
+    kind: 'Experience',
+    icon: 'arm',
+    title: 'Graduate Researcher',
+    tag: 'NYU FAMS',
+    sub: 'Flexible AI-enabled Mechatronic Systems Lab (FAMS)',
+    org: 'New York University',
+    where: 'Brooklyn, NY',
+    when: 'Jan 2025 – Present',
+    year: '2025',
+    bullets: [],
+    moreLabel: 'Research work',
+    groups: [
+      { label: '3-axis wrist exoskeleton', items: [
+        'Developed the torque-control algorithm for a 3-axis exoskeleton for neuromuscular wrist rehabilitation on a Maxon EPOS4 module.',
+        'Integrated safety limits across each axis to protect the patient during sessions.',
+        'Patent application pending: Wrist Rehabilitation System with Robotic Wrist Exoskeleton, Adaptive Control and Sensor Integration.',
+        { project: 'wrist-exo' },
+      ] },
+      { label: 'Immersive VR rehabilitation', items: [
+        'Built an immersive VR environment with the Meta SDK and Unity, with real-time sensor integration.',
+        'Bridges physical hardware signals with responsive virtual interfaces.',
+        { project: 'vr-rehab' },
+      ] },
+      { label: 'Capacitive pressure sensing', items: [
+        'Developed a custom capacitive pressure-sensor array that maps plantar pressure for gait analysis.',
+        { project: 'pressure-sensor' },
+      ] },
+      { label: 'Haptic glove', items: [
+        'Calibrated the haptic glove’s sensors and programmed their data acquisition for rehabilitation interfaces.',
+        { project: 'haptic-glove' },
+      ] },
+    ],
+  },
+  {
+    kind: 'Experience',
+    icon: 'board',
+    title: 'MAE Department Course Assistant',
+    tag: 'NYU MAE',
+    sub: 'ROB-UY-3404 / ROB-GY 6423',
+    org: 'New York University',
+    where: 'Brooklyn, NY',
+    when: 'Sep 2025 – May 2026',
+    year: '2025',
+    bullets: [
+      'Guided students through MATLAB & Simulink simulations of two-channel telerobotic architectures for position and velocity tracking.',
+      'Supported course projects, assignments and technical implementation.',
+    ],
+  },
+  {
+    kind: 'Experience',
+    icon: 'sock',
+    title: 'Co-Founder & CEO',
+    tag: 'VELA',
+    sub: 'Vela: stealth healthcare startup for recovery at home',
+    org: 'Vela',
+    where: 'New York, NY',
+    when: 'May 2026 – Present',
+    year: '2026',
+    link: { href: 'https://ashwikmanojtatineni.github.io/vela/', label: 'Visit Vela' },
+    bullets: [
+      'Building a wearable for biomechanical sensing and an AI monitoring platform that captures recovery data clinicians never see.',
+      'Ran customer discovery with clinicians, patients and healthcare stakeholders through NYU’s Regional I-Corps program.',
+    ],
+  },
+];
+
+// Skills, drawn as the robot's parts list.
+export const PARTS = [
+  { item: 'Programming', desc: 'Python · C++ · C · Embedded C · MATLAB · JavaScript / TypeScript · SQL · Cypher · Bash' },
+  { item: 'Robotics & Autonomy', desc: 'ROS 2 · ROS · Motion Planning (A*, Dijkstra, PRM, potential fields) · Kinematics & Dynamics · Multi-robot Coordination · Localization & Sensor Fusion · Telerobotics' },
+  { item: 'Controls', desc: 'Control Systems · PID / PD · Torque & Force Control · Adaptive Control · Optimal Control · Linear & Digital Control' },
+  { item: 'AI & Learning', desc: 'Computer Vision · OpenCV · YOLOv8 · DeepSORT · PyTorch · Deep Learning · Reinforcement Learning (PPO, MAPPO, skrl) · Imitation Learning (ACT) · VLA Policies (π₀, GR00T) · LLM Agents' },
+  { item: 'Simulation', desc: 'Isaac Lab · Isaac Sim · Pegasus · Gazebo · Simulink · Unity · MATLAB Robotics System Toolbox' },
+  { item: 'Hardware & Sensing', desc: 'Embedded Systems · Microcontrollers · Motor Control · Wearable & Capacitive Sensors · IMUs · Stereo Cameras · Haptic Interfaces · Pneumatics · Sensor Integration · Data Acquisition' },
+  { item: 'Software & Cloud', desc: 'Git & GitHub · Linux · HPC & SLURM · Streamlit · React · Three.js · Cloudflare Workers & D1 · Neo4j / graph databases · NVIDIA NIM · Gemini API · Meta XR SDK' },
+  { item: 'Engineering', desc: 'SolidWorks · Simulink · ANSYS · fluidsim (CFD) · LabVIEW · CNC Machining · 3D Printing · Machine Design · Prototyping' },
+];
+
+// Projects. `orb` is the small looping preview shown inside the floating orb;
+// `media` is what opens in the detail sheet. `figure` draws a line figure when there is no footage.
+export const PROJECTS = [
+  {
+    id: 'wildfire-swarm',
+    title: 'Wildfire Swarm: Drones and Ground Robots Fighting Fire',
+    date: 'Nov 2026 – Present',
+    cats: ['embodiedai', 'controls', 'perception'],
+    tags: ['Isaac Lab', 'Isaac Sim 6.2', 'Pegasus', 'MAPPO', 'skrl', 'Multi-robot', 'Crazyflie', 'Nova Carter'],
+    orb: 'media/orb/wildfire-swarm',
+    media: [{ type: 'video', src: 'media/full/wildfire-swarm.mp4', caption: 'Demo: live map of a harmonic-potential-field run in Isaac Sim 6.2 with Pegasus. Triangles are the UAVs, blue dots the ground robots, orange cells the fire, white lines the radio links.' }],
+    links: [{ href: 'https://github.com/AshwikManojTatineni/wildfire_swarm', label: 'Code' }],
+    scope: 'Scope: a heterogeneous robot team for wildfire response. Three thermal UAVs and four Nova Carter ground robots work in a dense generated forest where fires ignite at random. The drones search for hotspots and follow smoke upwind; the ground robots drive to the fire, stop and suppress it, while the team spreads out to reach every section and keep the burned area small.',
+    bullets: [
+      'Trains all seven agents together with multi-agent PPO (MAPPO, skrl) in Isaac Lab, across thousands of parallel forests on one GPU, on NYU’s Torch HPC cluster.',
+      'Each robot keeps its own heat, smoke and obstacle maps and merges them over lossy radio links; ground robots localize from wheel odometry, noisy GPS and LiDAR map matching, and drones assign robots to each fire by its size.',
+      'A separate fire-service process models heat flux, smoke drift and each robot’s heat dose, after Fire as a Service (IROS 2026).',
+      'Benchmarks the learned policy against eight classical multi-robot planners on the same forests and fires: artificial and harmonic potential fields, Dijkstra with pure pursuit, RVO and DWA, PRM, boids and consensus.',
+    ],
+  },
+  {
+    id: 'quadruped-rl',
+    title: 'Quadruped Locomotion via Reinforcement Learning',
+    date: 'Nov – Dec 2025',
+    cats: ['controls', 'embodiedai'],
+    tags: ['Isaac Lab', 'Unitree Go2', 'RL', 'PD Control', 'Raibert Heuristics'],
+    orb: 'media/orb/quadruped-rl',
+    media: [{ type: 'video', src: 'media/full/quadruped.mp4' }],
+    links: [{ href: 'asserts/Quadraped Simulation/RL_Project_Report.pdf', label: 'Project report (PDF)' }],
+    bullets: [
+      'Trained a locomotion policy for a Unitree Go2 in Isaac Lab, from a baseline velocity tracker to a stable gait with action-rate regularization.',
+      'Implemented an explicit PD torque controller (Kp = 20, Kd = 0.5) with Raibert heuristics and gait-clock logic for physically consistent foot placement.',
+      'Randomized actuator friction at every reset, which cut policy jitter and made the gait robust to dynamic uncertainty.',
+    ],
+  },
+  {
+    id: 'visual-nav',
+    title: 'Autonomous Visual Navigation Robot',
+    date: 'Oct – Dec 2025',
+    cats: ['perception', 'embodiedai'],
+    tags: ['ResNet50', 'A*', 'Topological Graph', 'Ball Tree'],
+    orb: 'media/orb/visual-nav',
+    media: [
+      { type: 'video', src: 'media/full/visual-nav-0.mp4' },
+      { type: 'video', src: 'media/full/visual-nav-1.mp4' },
+    ],
+    bullets: [
+      'Built a mapless navigation pipeline: ResNet50 global features (2048-D) from 3,751 exploration images form a sparse weighted topological graph.',
+      'Planned with A* on the graph and localized in real time with Ball Tree nearest-neighbour queries (O(log N)).',
+      'Added stuck detection from feature variance across frames, triggering online replanning after perceptual aliasing or localization failures.',
+    ],
+  },
+  {
+    id: 'gait-tracking',
+    title: 'Movement Tracking Parallel Manipulator for Gait Rehabilitation',
+    date: 'Feb – May 2025',
+    cats: ['perception', 'rehab'],
+    tags: ['Computer Vision', 'IMU', 'Pinhole Model', '3-RPS'],
+    orb: 'media/orb/gait-tracking',
+    media: [
+      { type: 'video', src: 'media/full/gait-parallel.mp4' },
+      { type: 'video', src: 'media/full/teleop-serial.mp4' },
+    ],
+    bullets: [
+      'Led the computer-vision pipeline for a 3-RPS parallel manipulator on a gantry, enabling real-time tracking and gait motion control from a vision target.',
+      'Designed a custom target box housing an IMU for the hybrid platform.',
+      'Implemented pixel-to-world mapping and depth estimation with the pinhole camera model.',
+    ],
+  },
+  {
+    id: 'lerobot',
+    title: 'LeRobot Hackathon: Sandwich-Making Bot',
+    date: 'Apr 2025',
+    cats: ['mechatronics', 'embodiedai'],
+    tags: ['LeRobot S-100', 'ACT Policy', 'VLA', 'π₀', 'GR00T N1.5'],
+    orb: 'media/orb/lerobot',
+    media: [
+      { type: 'video', src: 'media/full/lerobot-3.mp4' },
+      { type: 'video', src: 'media/full/lerobot-1.mp4' },
+      { type: 'video', src: 'media/full/lerobot-2.mp4' },
+    ],
+    bullets: [
+      'Assembled a LeRobot S-100 arm and recorded 100 demonstration episodes per task.',
+      'Trained an ACT policy on the demonstrations for sequential manipulation.',
+      'Worked hands-on with VLA policies including π₀ and NVIDIA GR00T N1.5.',
+    ],
+  },
+  {
+    id: 'wrist-exo',
+    title: '3-Axis Exoskeleton for Neuromuscular Wrist Rehabilitation',
+    date: 'Jan 2025 – Present',
+    cats: ['rehab', 'controls'],
+    lab: 'Graduate research · NYU FAMS',
+    tags: ['EPOS4', 'Torque Control', 'Exoskeleton', 'Patent pending'],
+    orb: 'media/orb/wrist-exo',
+    still: true,
+    media: [
+      { type: 'image', src: 'media/full/3-axis-exoskeleton_0.jpg' },
+      { type: 'image', src: 'media/full/3-axis-exoskeleton-1.jpg' },
+    ],
+    bullets: [
+      'Developed the torque-control algorithm for a 3-axis wrist exoskeleton on an EPOS4 module.',
+      'Integrated safety limits on every axis to protect the patient during sessions.',
+      'Patent application pending: Wrist Rehabilitation System with Robotic Wrist Exoskeleton, Adaptive Control and Sensor Integration.',
+    ],
+  },
+  {
+    id: 'vr-rehab',
+    title: 'Immersive VR Rehabilitation Environment',
+    date: 'Jan 2025 – Present',
+    cats: ['rehab', 'embodiedai'],
+    lab: 'Graduate research · NYU FAMS',
+    tags: ['Meta SDK', 'Unity', 'VR', 'Sensor Integration'],
+    orb: 'media/orb/vr-rehab',
+    media: [{ type: 'video', src: 'media/full/vr.mp4' }],
+    bullets: [
+      'Built an immersive VR environment with the Meta SDK and Unity, driven by real-time sensor data.',
+      'Bridges physical hardware signals and responsive virtual interfaces for rehabilitation.',
+    ],
+  },
+  {
+    id: 'cipn-sock',
+    title: 'Multimodal Recovery Sock for CIPN',
+    date: 'Jan 2025 – Present',
+    cats: ['rehab'],
+    tags: ['Wearable', 'CIPN', 'Fabrication', 'Invention disclosure'],
+    orb: 'media/orb/cipn-sock',
+    media: [
+      { type: 'video', src: 'media/full/cipn-sock.mp4' },
+      { type: 'image', src: 'media/full/cipn.jpg' },
+    ],
+    bullets: [
+      'Fabricated a multimodal recovery sock for patients with chemotherapy-induced peripheral neuropathy (CIPN).',
+      'Combines several sensing and stimulation modalities for lower-limb recovery.',
+      'Invention disclosure and patent filing in process with NYU Technology Ventures and Innovation.',
+    ],
+  },
+  {
+    id: 'pressure-sensor',
+    title: 'Capacitive Pressure Sensor Array for Gait Analysis',
+    date: 'Jan 2025 – Present',
+    cats: ['rehab', 'perception'],
+    lab: 'Graduate research · NYU FAMS',
+    tags: ['Capacitive Sensing', 'Gait Analysis', 'Custom Sensor'],
+    orb: 'media/orb/pressure-sensor',
+    media: [
+      { type: 'video', src: 'media/full/gait-analysis.mp4' },
+      { type: 'image', src: 'media/full/pressuresensor.jpg' },
+    ],
+    bullets: [
+      'Developed a custom capacitive pressure-sensor array for gait analysis.',
+      'Maps plantar pressure to support rehabilitation diagnostics.',
+    ],
+  },
+  {
+    id: 'haptic-glove',
+    title: 'Haptic Glove Sensor Calibration',
+    date: 'Jan 2025 – Present',
+    cats: ['rehab'],
+    lab: 'Graduate research · NYU FAMS',
+    tags: ['Haptics', 'Calibration', 'DAQ', 'Wearable'],
+    orb: 'media/orb/haptic-glove',
+    still: true,
+    media: [
+      { type: 'image', src: 'media/full/haptic-glove_0.jpg' },
+      { type: 'image', src: 'media/full/haptic-glove-2.jpg' },
+    ],
+    bullets: [
+      'Calibrated the glove’s sensors and programmed their data acquisition.',
+      'Part of research on immersive rehabilitation interfaces.',
+    ],
+  },
+  {
+    id: 'tracking-system',
+    title: '2-Axis Tracking System Using Deep Learning',
+    date: 'Nov 2023 – Apr 2024',
+    cats: ['perception', 'mechatronics'],
+    tags: ['YOLOv8', 'DeepSORT', 'MVS SDK', 'Real-time'],
+    orb: 'media/orb/tracking-system',
+    media: [{ type: 'video', src: 'media/full/tracking.mp4' }],
+    bullets: [
+      'Built a 2-axis tracker that detects 80 object classes and follows one user-selected object in real time.',
+      'Acquired images through the MVS SDK, with YOLOv8 for detection and DeepSORT for tracking.',
+      'Mouse input re-targets the motors to keep the object centred in frame.',
+    ],
+  },
+  {
+    id: 'holonomic-robot',
+    title: 'Autonomous Indoor Navigation for a Holonomic Robot',
+    date: 'Aug – Oct 2023',
+    cats: ['mechatronics', 'controls'],
+    tags: ['Holonomic Drive', 'PRM', 'Stereo Camera', 'Dead Reckoning'],
+    orb: 'media/orb/holonomic-robot',
+    media: [{ type: 'video', src: 'media/full/holonomic.mp4' }],
+    bullets: [
+      'Built a holonomic robot that reaches goal positions along PRM path points generated from stereo-camera data.',
+      'Derived and validated its kinematic model for path planning and dead-reckoning motion.',
+    ],
+  },
+  {
+    id: 'stacking-robot',
+    title: 'Vertical Stacking Mobile Robot',
+    date: 'Jul – Aug 2023',
+    cats: ['mechatronics'],
+    tags: ['Differential Drive', 'Pneumatics', 'Conveyor'],
+    figure: 'stack',
+    media: [],
+    bullets: [
+      'Designed and assembled a differential-drive robot with a pneumatic piston base and a conveyor for vertical stacking.',
+      'Mechanical design, fabrication and integration at the Motion Analysis Lab, Chennai.',
+    ],
+  },
+  {
+    id: 'line-follower',
+    title: 'Line-Following Robot with PID Control',
+    date: 'Jul – Aug 2023',
+    cats: ['controls', 'mechatronics'],
+    tags: ['PID', 'Differential Drive', 'Path Following'],
+    figure: 'line',
+    media: [],
+    bullets: [
+      'Built a line-following robot with PID control for stable, precise path tracking.',
+      'Part of the vertical stacking robot research at the Motion Analysis Lab.',
+    ],
+  },
+  {
+    id: 'force-control',
+    title: 'Virtual Force Measurement & Adaptive Control',
+    date: 'Nov 2025 – Apr 2026',
+    cats: ['controls'],
+    lab: 'Coursework project',
+    tags: ['Gazebo', 'ROS', 'MATLAB', 'Force/Torque', 'Adaptive Control'],
+    figure: 'force',
+    media: [],
+    links: [{ href: 'https://www.mathworks.com/help/robotics/robotmanipulator/ug/object-detection-motion-planning-gazebo-example.html', label: 'Reference: MathWorks Gazebo example' }],
+    scope: 'A coursework project built on MathWorks’ manipulator example for object detection and motion planning in Gazebo, extended with a virtual force/torque sensor and a force-aware controller.',
+    bullets: [
+      'Built a Gazebo simulation with a virtual end-effector force/torque sensor, streaming WrenchStamped data through ROS/MATLAB for contact analysis.',
+      'Developed a closed-loop adaptive controller that changes manipulator velocity and grasp strategy from live force feedback, with dynamic thresholds that prevent safety violations during hand-offs.',
+      'Logged peak force, standard deviation and contact duration to evaluate grasp stability and tune the speed-versus-safety trade-off.',
+    ],
+  },
+];
+
+// Products built at hackathons.
+export const BUILDS = [
+  {
+    id: 'hdos',
+    event: 'NYC AI Nexus Build Day',
+    title: 'HDOS: clinical diagnostic copilot',
+    image: 'media/hack/hdos.jpg',
+    figure: 'flow',
+    summary: 'A chat copilot for clinicians working up a patient’s labs. I built a graph database of about 24,000 conditions (Disease Ontology and Mondo) with backlink traceability for about 2,600 of them: every probability links back to the readings, datasets and sources behind it. It is meant to list the conditions that could explain the results, suggest the test that best tells them apart, flag the diagnosis about to be missed, and answer the clinician’s questions in chat. Decision support, not a diagnosis.',
+    tags: ['Python', 'Graph database', 'Bayesian graph', 'NVIDIA NIM', 'Chat agent'],
+    links: [
+      { href: 'hdos/', label: 'Recorded demo' },
+      { href: 'https://github.com/AshwikManojTatineni/hdos-kit', label: 'Code' },
+    ],
+  },
+  {
+    id: 'scout',
+    title: 'Evidence Scout',
+    event: 'NYC VC Hackathon',
+    image: 'media/hack/scout.jpg',
+    figure: 'funnel',
+    summary: 'A sourcing and diligence workspace for early-stage investors. It turns pitches and public signals into a source-backed record: which claims hold, which evidence is missing, and what to ask next. Started as a deal-flow and founder-ranking engine.',
+    tags: ['React', 'Cloudflare Workers', 'D1', 'NVIDIA NIM'],
+    links: [
+      { href: 'https://ashwikmanojtatineni.github.io/Scoot/', label: 'Live app' },
+      { href: 'https://github.com/AshwikManojTatineni/Scoot', label: 'Code' },
+      { href: 'https://github.com/AshwikManojTatineni/VC-NYC-Hackathon', label: 'Hackathon prototype' },
+    ],
+  },
+  {
+    id: 'second-brain',
+    title: 'Second Brain with Relate',
+    event: 'Hackathon build',
+    image: 'media/hack/second-brain-graph.jpg',
+    figure: 'graph',
+    summary: 'A local-first research assistant that turns saved posts into a private taste graph, finds interests nobody typed, researches the next open question with Gemini and keeps only claims that quote their source word for word.',
+    tags: ['Python', 'Relate graph DB', 'openCypher', 'Gemini'],
+    links: [
+      { href: 'https://github.com/AshwikManojTatineni/second-brain-relate', label: 'Code' },
+    ],
+  },
+  {
+    id: 'octal',
+    title: 'Octal: where AI developers share what works',
+    event: 'Hackathon build',
+    image: 'media/hack/octal.jpg',
+    figure: 'graph',
+    summary: 'A social network and directory for AI builders. People post results, workflows and questions with the skills and connectors they used; a browser extension posts work straight from Claude, ChatGPT or Gemini, and a Claude connector shares real usage. It also browses agent skills, n8n templates and MCP servers side by side.',
+    tags: ['TypeScript', 'Cloudflare Workers', 'D1', 'R2', 'Browser extension', 'MCP'],
+    links: [
+      { href: 'https://naradha.at6287.workers.dev/', label: 'Live site' },
+      { href: 'https://github.com/AshwikManojTatineni/Naradha', label: 'Code' },
+    ],
+  },
+];
+
+export const CERTIFICATES = [
+  {
+    id: 'itv',
+    title: 'NYU Tech Venture Workshop',
+    sub: 'NSF Regional I-Corps · NYU Leslie Entrepreneurial Institute',
+    date: 'July 31, 2026',
+    image: 'media/certs/nyu-tech-venture-workshop.jpg',
+    pdf: 'media/certs/nyu-tech-venture-workshop.pdf',
+  },
+  {
+    id: 'judo',
+    title: 'Judo: Gokyu, Yellow Belt',
+    sub: 'NYU Judo',
+    date: 'April 8, 2025',
+    image: 'media/certs/nyu-judo-gokyu.jpg',
+    pdf: 'media/certs/nyu-judo-gokyu.pdf',
+  },
+];
+
+export const PATENTS = [
+  {
+    title: 'Wrist Rehabilitation System with Robotic Wrist Exoskeleton, Adaptive Control and Sensor Integration',
+    who: 'H. Vibhandik, A. M. Tatineni, R. Li',
+    status: 'Patent application pending',
+  },
+  {
+    title: 'Multimodal Recovery Device for Patients with Chemotherapy-Induced Peripheral Neuropathy (CIPN)',
+    who: 'A. M. Tatineni et al. · NYU Technology Ventures and Innovation',
+    status: 'Invention disclosure, filing in process',
+  },
+];
